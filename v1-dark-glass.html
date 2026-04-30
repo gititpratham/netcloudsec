@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pratham — MaximAir & Cloud Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sky: #0ea5e9;
+    --sky-dark: #0369a1;
+    --sky-light: #e0f2fe;
+    --cyan: #06b6d4;
+    --teal: #14b8a6;
+    --mint: #d1fae5;
+    --ink: #0a0f1e;
+    --ink2: #1a2035;
+    --surface: #f0f6ff;
+    --card: #ffffff;
+    --muted: #64748b;
+    --border: rgba(14,165,233,0.15);
+    --grid-line: rgba(14,165,233,0.07);
+    --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%);
+    --glow: 0 0 40px rgba(14,165,233,0.18);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--ink); color: #e2eaf8; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 2.5rem; background: rgba(10,15,30,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--sky); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: #94a3b8; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--sky); }
+  section { position: relative; z-index: 1; }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 2.5rem 4rem; max-width: 1100px; margin: 0 auto; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--sky); background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.25); border-radius: 100px; padding: 6px 14px; margin-bottom: 2rem; }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(3rem, 7vw, 6rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+  .hero h1 .line1 { display: block; color: #e2eaf8; }
+  .hero h1 .line2 { display: block; background: var(--accent-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { font-size: 1.1rem; color: #94a3b8; max-width: 560px; margin-bottom: 2.5rem; }
+  .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.7rem 1.6rem; border-radius: 8px; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 20px rgba(14,165,233,0.3); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(14,165,233,0.4); }
+  .btn-outline { background: transparent; color: #e2eaf8; border: 1px solid rgba(255,255,255,0.2); }
+  .btn-outline:hover { border-color: var(--sky); color: var(--sky); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--sky); }
+  .stat-label { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; padding: 5rem 2.5rem; }
+  .section-tag { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; color: var(--sky); text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem; color: #e2eaf8; }
+  .section-desc { color: #94a3b8; max-width: 560px; margin-bottom: 3rem; }
+  .card { background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; transition: all 0.3s; }
+  .card:hover { background: rgba(14,165,233,0.06); border-color: rgba(14,165,233,0.35); transform: translateY(-3px); box-shadow: var(--glow); }
+  .card-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(14,165,233,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .card-icon svg { width: 20px; height: 20px; stroke: var(--sky); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: #e2eaf8; }
+  .card p { font-size: 0.88rem; color: #94a3b8; line-height: 1.65; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; }
+  .project-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+  .project-header { padding: 2rem 2rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 1rem; }
+  .project-logo { width: 52px; height: 52px; border-radius: 12px; background: var(--accent-grad); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: #fff; flex-shrink: 0; }
+  .project-header h2 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; margin-bottom: 0.25rem; color: #e2eaf8; }
+  .project-header p { font-size: 0.875rem; color: #94a3b8; }
+  .project-body { padding: 1.75rem 2rem; }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .pill { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 100px; border: 1px solid rgba(14,165,233,0.3); color: var(--sky); background: rgba(14,165,233,0.07); }
+  .pill.teal { color: var(--teal); border-color: rgba(20,184,166,0.3); background: rgba(20,184,166,0.07); }
+  .pill.green { color: #4ade80; border-color: rgba(74,222,128,0.3); background: rgba(74,222,128,0.07); }
+  .pill.amber { color: #fbbf24; border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.07); }
+  .pill.red { color: #f87171; border-color: rgba(248,113,113,0.3); background: rgba(248,113,113,0.07); }
+  .arch-diagram { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-top: 2rem; overflow-x: auto; }
+  .arch-row { display: flex; align-items: center; gap: 0; justify-content: center; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .arch-box { background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.3); border-radius: 10px; padding: 0.6rem 1rem; font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--sky); white-space: nowrap; text-align: center; }
+  .arch-box.teal { background: rgba(20,184,166,0.1); border-color: rgba(20,184,166,0.3); color: var(--teal); }
+  .arch-box.green { background: rgba(74,222,128,0.08); border-color: rgba(74,222,128,0.25); color: #4ade80; }
+  .arch-box.amber { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.25); color: #fbbf24; }
+  .arch-box.red { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.25); color: #f87171; }
+  .arch-arrow { padding: 0 0.5rem; color: #334155; font-size: 1rem; }
+  .arch-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: #475569; text-align: center; margin-bottom: 1.5rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .arch-tier { margin-bottom: 0.25rem; }
+  .security-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .sec-card { border-radius: 14px; padding: 1.5rem; border: 1px solid; }
+  .sec-card.blue { background: rgba(14,165,233,0.07); border-color: rgba(14,165,233,0.2); }
+  .sec-card.teal { background: rgba(20,184,166,0.07); border-color: rgba(20,184,166,0.2); }
+  .sec-card.amber { background: rgba(251,191,36,0.07); border-color: rgba(251,191,36,0.2); }
+  .sec-card.red { background: rgba(248,113,113,0.07); border-color: rgba(248,113,113,0.2); }
+  .sec-card.green { background: rgba(74,222,128,0.07); border-color: rgba(74,222,128,0.2); }
+  .sec-card.purple { background: rgba(168,85,247,0.07); border-color: rgba(168,85,247,0.2); }
+  .sec-card-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .sec-card.blue .sec-card-label { color: var(--sky); }
+  .sec-card.teal .sec-card-label { color: var(--teal); }
+  .sec-card.amber .sec-card-label { color: #fbbf24; }
+  .sec-card.red .sec-card-label { color: #f87171; }
+  .sec-card.green .sec-card-label { color: #4ade80; }
+  .sec-card.purple .sec-card-label { color: #c084fc; }
+  .sec-card h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: #e2eaf8; margin-bottom: 0.4rem; }
+  .sec-card p { font-size: 0.82rem; color: #94a3b8; line-height: 1.6; }
+  .net-visual { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; }
+  .net-layer { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1rem; border-radius: 10px; margin-bottom: 0.5rem; border: 1px solid; }
+  .net-layer.l7 { background: rgba(168,85,247,0.07); border-color: rgba(168,85,247,0.2); }
+  .net-layer.l4 { background: rgba(14,165,233,0.07); border-color: rgba(14,165,233,0.2); }
+  .net-layer.l3 { background: rgba(20,184,166,0.07); border-color: rgba(20,184,166,0.2); }
+  .net-layer.l2 { background: rgba(251,191,36,0.07); border-color: rgba(251,191,36,0.2); }
+  .net-layer-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; font-weight: 500; width: 28px; flex-shrink: 0; }
+  .net-layer.l7 .net-layer-num { color: #c084fc; }
+  .net-layer.l4 .net-layer-num { color: var(--sky); }
+  .net-layer.l3 .net-layer-num { color: var(--teal); }
+  .net-layer.l2 .net-layer-num { color: #fbbf24; }
+  .net-layer-name { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: #e2eaf8; min-width: 90px; }
+  .net-layer-detail { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: #64748b; }
+  .net-layer-tools { margin-left: auto; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--sky), transparent); }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -2rem; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 10px rgba(14,165,233,0.5); }
+  .timeline-meta { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--sky); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .timeline-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: #e2eaf8; margin-bottom: 0.3rem; }
+  .timeline-desc { font-size: 0.85rem; color: #94a3b8; }
+  .code-block { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.25rem 1.5rem; font-family: 'DM Mono', monospace; font-size: 0.78rem; line-height: 1.8; overflow-x: auto; }
+  .code-block .c-comment { color: #475569; }
+  .code-block .c-key { color: var(--sky); }
+  .code-block .c-val { color: #4ade80; }
+  .code-block .c-str { color: #fbbf24; }
+  .code-block .c-kw { color: #c084fc; }
+  .skill-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .skill-name { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: #94a3b8; min-width: 150px; }
+  .skill-bar-bg { flex: 1; height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 2px; background: var(--accent-grad); transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .skill-pct { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--sky); min-width: 32px; text-align: right; }
+  footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; color: #475569; }
+  footer a { color: var(--sky); text-decoration: none; }
+  .divider { height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); margin: 0 2.5rem; }
+  .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.12; pointer-events: none; z-index: 0; }
+  .orb1 { width: 500px; height: 500px; background: var(--sky); top: -100px; right: -100px; }
+  .orb2 { width: 400px; height: 400px; background: var(--teal); bottom: 200px; left: -150px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero > * { animation: fadeUp 0.7s ease both; }
+  .hero > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero > *:nth-child(5) { animation-delay: 0.5s; }
+  @media (max-width: 640px) { nav { padding: 1rem 1.25rem; } .hero { padding: 6rem 1.25rem 3rem; } .section-inner { padding: 3.5rem 1.25rem; } .hero-stats { gap: 1.5rem; flex-wrap: wrap; } footer { flex-direction: column; text-align: center; } }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<nav>
+  <div class="nav-logo">pratham.dev</div>
+  <ul class="nav-links">
+    <li><a href="#project">Project</a></li>
+    <li><a href="#cloud">Cloud</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#networking">Networking</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-tag">Cloud · Security · Networking</div>
+  <h1>
+    <span class="line1">Engineering the</span>
+    <span class="line2">Cloud-Native Air.</span>
+  </h1>
+  <p class="hero-sub">I built <strong style="color:#e2eaf8">MaximAir / Suvidha Air Solutions</strong> — a full-stack e-commerce platform for precision cooling technology, deployed on a hardened cloud infrastructure with zero-trust networking.</p>
+  <div class="hero-links">
+    <a class="btn btn-primary" href="https://suvidhaair.in" target="_blank">&#x2197; Live Site</a>
+    <a class="btn btn-outline" href="https://github.com/gititpratham/maximair" target="_blank">&#x2192; GitHub</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">ISO</div><div class="stat-label">9001:2008 Certified Product</div></div>
+    <div><div class="stat-num">3-Tier</div><div class="stat-label">Cloud Architecture</div></div>
+    <div><div class="stat-num">TLS 1.3</div><div class="stat-label">End-to-End Encrypted</div></div>
+    <div><div class="stat-num">CDN</div><div class="stat-label">Global Edge Delivery</div></div>
+  </div>
+</div>
+<div class="divider"></div>
+<section id="project">
+  <div class="section-inner">
+    <div class="section-tag">// 01 · The Project</div>
+    <h2 class="section-title">MaximAir — Suvidha Air Solutions</h2>
+    <p class="section-desc">A production-grade e-commerce platform for an ISO-certified Indian manufacturer of evaporative cellulose cooling pads, serving residential and industrial clients pan-India.</p>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-logo">SA</div>
+        <div>
+          <h2>Suvidha Air Solutions</h2>
+          <p>Ahmedabad, Gujarat · Manufacturers &amp; Exporters · HVAC &amp; Evaporative Cooling</p>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="grid-2">
+          <div>
+            <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:1rem;">Built a fully responsive, performance-optimised storefront with custom quotation workflows, Razorpay payment integration, pan-India shipping via Delhivery &amp; Shiprocket, and a WhatsApp-driven sales funnel — all served through a cloud-hardened infrastructure.</p>
+            <ul style="font-size:0.85rem;color:#94a3b8;list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+              <li>→ Custom size configurator (H × W × D in mm)</li>
+              <li>→ Razorpay checkout &amp; secure payment flows</li>
+              <li>→ Dynamic cart with localStorage state</li>
+              <li>→ WhatsApp API quote request integration</li>
+              <li>→ SEO-optimised, 95+ Lighthouse score</li>
+            </ul>
+            <div class="tech-pills">
+              <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span><span class="pill teal">Razorpay</span><span class="pill green">Delhivery API</span><span class="pill amber">Cloudflare</span>
+            </div>
+          </div>
+          <div class="arch-diagram">
+            <div class="arch-label">Request Flow</div>
+            <div class="arch-tier"><div class="arch-row"><div class="arch-box">User Browser</div><div class="arch-arrow">→</div><div class="arch-box amber">Cloudflare CDN</div><div class="arch-arrow">→</div><div class="arch-box teal">WAF / DDoS</div></div></div>
+            <div class="arch-tier" style="margin-top:0.5rem"><div class="arch-row"><div class="arch-box red">Origin Server</div><div class="arch-arrow">→</div><div class="arch-box teal">TLS Termination</div><div class="arch-arrow">→</div><div class="arch-box green">Static Assets</div></div></div>
+            <div class="arch-tier" style="margin-top:0.5rem"><div class="arch-row"><div class="arch-box amber">Razorpay API</div><div class="arch-arrow">↔</div><div class="arch-box">Webhook Handler</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section id="cloud">
+  <div class="section-inner">
+    <div class="section-tag">// 02 · Cloud Infrastructure</div>
+    <h2 class="section-title">Cloud Architecture Deep-Dive</h2>
+    <p class="section-desc">Built on a multi-layer cloud stack designed for high availability, low latency, and cost efficiency — deployed and maintained entirely by me.</p>
+    <div class="grid-3">
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><h3>Cloudflare Edge Network</h3><p>Site served from 300+ PoPs globally. Cloudflare proxies all traffic, masking origin IP and absorbing volumetric attacks before they hit the server.</p><div class="tech-pills"><span class="pill">Anycast</span><span class="pill teal">CDN</span><span class="pill amber">Page Rules</span></div></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h3>VPS Hosting (Linux)</h3><p>Hardened Ubuntu VPS with Nginx as reverse proxy. UFW firewall, fail2ban for brute-force prevention, and non-root deployment via dedicated service user.</p><div class="tech-pills"><span class="pill">Nginx</span><span class="pill green">UFW</span><span class="pill red">fail2ban</span></div></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h3>Custom Domain + DNS</h3><p>Full DNS management on Cloudflare with A/AAAA records, MX for email, CAA records to restrict certificate authorities, and DNSSEC for cryptographic domain integrity.</p><div class="tech-pills"><span class="pill">DNSSEC</span><span class="pill teal">CAA</span><span class="pill">SPF / DKIM</span></div></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>TLS / HTTPS (Let's Encrypt)</h3><p>Auto-renewed SSL via Certbot with TLS 1.2 minimum enforced (TLS 1.3 preferred). HSTS preload enabled. OCSP stapling reduces handshake latency.</p><div class="tech-pills"><span class="pill">TLS 1.3</span><span class="pill teal">HSTS</span><span class="pill green">OCSP</span></div></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>Static Site Architecture</h3><p>Pure static site (HTML/CSS/JS) served from Nginx with aggressive browser caching, gzip/Brotli compression, and HTTP/2 multiplexing for optimal performance.</p><div class="tech-pills"><span class="pill">HTTP/2</span><span class="pill amber">Brotli</span><span class="pill">Cache-Control</span></div></div>
+      <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><h3>CI/CD via GitHub</h3><p>Deployments triggered by Git push to main. SSH-based server access with ed25519 keys. Automated Nginx reload post-deploy. Zero-downtime via Cloudflare proxy.</p><div class="tech-pills"><span class="pill">Git</span><span class="pill teal">SSH</span><span class="pill green">GitHub</span></div></div>
+    </div>
+    <div style="margin-top:2rem">
+      <p class="section-tag" style="margin-bottom:0.75rem">// nginx.conf — production config</p>
+      <div class="code-block">
+        <span class="c-kw">server</span> {<br>
+        &nbsp;&nbsp;<span class="c-key">listen</span> <span class="c-val">443</span> ssl http2;<br>
+        &nbsp;&nbsp;<span class="c-key">server_name</span> <span class="c-str">suvidhaair.in www.suvidhaair.in</span>;<br><br>
+        &nbsp;&nbsp;<span class="c-comment"># TLS — Let's Encrypt via Certbot</span><br>
+        &nbsp;&nbsp;<span class="c-key">ssl_certificate</span> <span class="c-str">/etc/letsencrypt/live/suvidhaair.in/fullchain.pem</span>;<br>
+        &nbsp;&nbsp;<span class="c-key">ssl_protocols</span> <span class="c-val">TLSv1.2 TLSv1.3</span>;<br>
+        &nbsp;&nbsp;<span class="c-key">ssl_ciphers</span> <span class="c-str">ECDHE-ECDSA-AES128-GCM-SHA256:...</span>;<br><br>
+        &nbsp;&nbsp;<span class="c-comment"># Security headers</span><br>
+        &nbsp;&nbsp;<span class="c-key">add_header</span> <span class="c-str">Strict-Transport-Security</span> <span class="c-val">"max-age=31536000; includeSubDomains; preload"</span>;<br>
+        &nbsp;&nbsp;<span class="c-key">add_header</span> <span class="c-str">X-Frame-Options</span> <span class="c-val">DENY</span>;<br>
+        &nbsp;&nbsp;<span class="c-key">add_header</span> <span class="c-str">X-Content-Type-Options</span> <span class="c-val">nosniff</span>;<br>
+        &nbsp;&nbsp;<span class="c-key">add_header</span> <span class="c-str">Content-Security-Policy</span> <span class="c-val">"default-src 'self'..."</span>;<br><br>
+        &nbsp;&nbsp;<span class="c-comment"># Compression</span><br>
+        &nbsp;&nbsp;<span class="c-key">gzip</span> <span class="c-val">on</span>; <span class="c-key">gzip_types</span> text/html application/javascript text/css;<br>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section id="security">
+  <div class="section-inner">
+    <div class="section-tag">// 03 · Cloud Security</div>
+    <h2 class="section-title">Zero-Trust Security Model</h2>
+    <p class="section-desc">Every layer of the stack is secured — from DNS to the application layer. Defence-in-depth means no single failure exposes the system.</p>
+    <div class="security-grid">
+      <div class="sec-card blue"><div class="sec-card-label">DDoS Protection</div><h4>Cloudflare Layer 3/4/7 Shield</h4><p>Cloudflare's Anycast network absorbs volumetric DDoS at the edge. HTTP flood protection at Layer 7 with rate limiting rules. Origin IP never exposed.</p></div>
+      <div class="sec-card teal"><div class="sec-card-label">WAF</div><h4>Web Application Firewall</h4><p>Cloudflare Managed Ruleset blocks SQLi, XSS, and OWASP Top 10 threats. Custom rules to block malicious bots and scrapers by UA/IP.</p></div>
+      <div class="sec-card amber"><div class="sec-card-label">Transport Security</div><h4>TLS 1.3 + HSTS Preload</h4><p>Modern cipher suites only. HSTS with max-age 1 year prevents protocol downgrade. OCSP stapling for certificate validation at speed.</p></div>
+      <div class="sec-card red"><div class="sec-card-label">Intrusion Prevention</div><h4>fail2ban + UFW Firewall</h4><p>UFW blocks all ports except 80, 443, and SSH. fail2ban monitors auth.log and bans IPs after 5 failed SSH attempts.</p></div>
+      <div class="sec-card green"><div class="sec-card-label">DNS Security</div><h4>DNSSEC + CAA Records</h4><p>DNSSEC signs all DNS responses cryptographically. CAA records restrict TLS issuance to Let's Encrypt only. SPF + DKIM + DMARC prevent email spoofing.</p></div>
+      <div class="sec-card purple"><div class="sec-card-label">Access Control</div><h4>SSH Hardening + Key Auth</h4><p>Password authentication disabled. ed25519 keypairs only. Root login disabled. SSH exposed on non-standard port behind Cloudflare Access.</p></div>
+      <div class="sec-card blue"><div class="sec-card-label">Payment Security</div><h4>Razorpay PCI-DSS Compliance</h4><p>No card data touches origin server. Razorpay's tokenisation handles all PCI scope. Webhook signatures verified with HMAC-SHA256.</p></div>
+      <div class="sec-card teal"><div class="sec-card-label">HTTP Headers</div><h4>Security Header Suite</h4><p>Full header stack: CSP, X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy strict-origin, Permissions-Policy.</p></div>
+      <div class="sec-card amber"><div class="sec-card-label">Bot Management</div><h4>Bot Fight Mode</h4><p>Cloudflare Bot Fight Mode challenges known bad bots. JS Challenge on suspicious traffic. Turnstile on the quote form — privacy-preserving CAPTCHA.</p></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section id="networking">
+  <div class="section-inner">
+    <div class="section-tag">// 04 · Networking Knowledge</div>
+    <h2 class="section-title">Applied Networking — From Bits to HTTPS</h2>
+    <p class="section-desc">Understanding the full network stack informed every infrastructure and security decision in this project.</p>
+    <div class="net-visual">
+      <p style="font-family:'DM Mono',monospace;font-size:0.68rem;color:#475569;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem;">OSI Model — Applied to this Project</p>
+      <div class="net-layer l7"><div class="net-layer-num">L7</div><div class="net-layer-name">Application</div><div class="net-layer-detail">HTTP/2, REST APIs, Razorpay Webhooks, WhatsApp API</div><div class="net-layer-tools"><span class="pill" style="color:#c084fc;border-color:rgba(192,132,252,0.3);background:rgba(192,132,252,0.07)">HTTP/2</span><span class="pill" style="color:#c084fc;border-color:rgba(192,132,252,0.3);background:rgba(192,132,252,0.07)">REST</span></div></div>
+      <div class="net-layer l4"><div class="net-layer-num">L4</div><div class="net-layer-name">Transport</div><div class="net-layer-detail">TCP 443 (HTTPS), TLS 1.3 handshake, TCP 22 (SSH)</div><div class="net-layer-tools"><span class="pill">TCP</span><span class="pill teal">TLS 1.3</span></div></div>
+      <div class="net-layer l3"><div class="net-layer-num">L3</div><div class="net-layer-name">Network</div><div class="net-layer-detail">IPv4/IPv6, Anycast routing, BGP at Cloudflare edge, ICMP blocked</div><div class="net-layer-tools"><span class="pill teal">Anycast</span><span class="pill teal">BGP</span></div></div>
+      <div class="net-layer l2"><div class="net-layer-num">L2</div><div class="net-layer-name">Data Link</div><div class="net-layer-detail">Ethernet frames, MAC addressing at datacenter level</div><div class="net-layer-tools"><span class="pill amber">Ethernet</span></div></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="card" style="margin-bottom:1rem;"><div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></div><h3>DNS Resolution Chain</h3><p>Traced the full resolution: Browser cache → OS resolver → Recursive resolver → Root nameserver → TLD (.in) → Cloudflare authoritative NS → A record → Cloudflare proxy IP. DNSSEC validates each hop.</p></div>
+        <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>TCP Handshake &amp; TLS Setup</h3><p>3-way TCP SYN/SYN-ACK/ACK at L4, then TLS 1.3 1-RTT handshake: ClientHello, ServerHello with chosen suite, certificate chain, Finished — encrypted in ~1 round trip.</p></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:1rem;"><div class="card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div><h3>Nginx as Reverse Proxy</h3><p>Nginx terminates TLS and proxies to the static file server. Upstream connection reuse via keepalive. Rate limiting by IP using ngx_http_limit_req_module prevents request flooding.</p></div>
+        <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Subnetting &amp; IP Planning</h3><p>Datacenter uses private RFC 1918 space internally. VPS assigned static public IPv4 + /64 IPv6 prefix. UFW rules use CIDR notation. Cloudflare IP ranges allowlisted at firewall.</p></div>
+      </div>
+    </div>
+    <div style="margin-top:3rem">
+      <p class="section-tag" style="margin-bottom:1.5rem">// A complete HTTPS request — step by step</p>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-meta">Step 01 · DNS</div><div class="timeline-title">Browser resolves suvidhaair.in</div><div class="timeline-desc">OS stub resolver queries recursive resolver. DNSSEC chain validated. Returns Cloudflare's Anycast IP (not origin). TTL: 300s.</div></div>
+        <div class="timeline-item"><div class="timeline-meta">Step 02 · TCP + TLS</div><div class="timeline-title">Connection established to Cloudflare edge</div><div class="timeline-desc">TCP SYN → SYN-ACK → ACK. TLS 1.3 ClientHello with ECDHE key share. Server picks X25519 + AES-128-GCM-SHA256. Session keys derived in 1 RTT.</div></div>
+        <div class="timeline-item"><div class="timeline-meta">Step 03 · Cloudflare WAF</div><div class="timeline-title">Request inspected at L7</div><div class="timeline-desc">HTTP/2 request headers checked against WAF rulesets. Bot score evaluated. Rate limit counters checked per IP. If clean → forwarded to origin.</div></div>
+        <div class="timeline-item"><div class="timeline-meta">Step 04 · Origin (Nginx)</div><div class="timeline-title">Nginx serves static files</div><div class="timeline-desc">Cloudflare connects to origin on port 443 (Full Strict mode). Nginx checks UFW — only Cloudflare IP ranges allowed. Serves HTML/CSS/JS with Cache-Control headers.</div></div>
+        <div class="timeline-item"><div class="timeline-meta">Step 05 · Response</div><div class="timeline-title">Encrypted response delivered</div><div class="timeline-desc">Cloudflare caches static assets at edge. Subsequent requests served from edge without hitting origin. Security response headers injected by Nginx.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-tag">// 05 · Skills &amp; Proficiency</div>
+    <h2 class="section-title">Technical Skill Set</h2>
+    <p class="section-desc">Core competencies applied across this project — from frontend to deep infrastructure.</p>
+    <div class="grid-2">
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:#475569;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem;">Cloud &amp; Infrastructure</p>
+        <div class="skill-row"><span class="skill-name">Cloudflare (CDN, WAF, DNS)</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90%</span></div>
+        <div class="skill-row"><span class="skill-name">Nginx (Reverse Proxy)</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:82%"></div></div><span class="skill-pct">82%</span></div>
+        <div class="skill-row"><span class="skill-name">Linux Server Admin</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div><span class="skill-pct">78%</span></div>
+        <div class="skill-row"><span class="skill-name">TLS / PKI</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div><span class="skill-pct">75%</span></div>
+        <div class="skill-row"><span class="skill-name">CI/CD (Git + SSH deploy)</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div><span class="skill-pct">70%</span></div>
+      </div>
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:#475569;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem;">Networking</p>
+        <div class="skill-row"><span class="skill-name">TCP/IP, DNS, HTTP</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85%</span></div>
+        <div class="skill-row"><span class="skill-name">OSI Model (practical)</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80%</span></div>
+        <div class="skill-row"><span class="skill-name">Subnetting / CIDR</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:72%"></div></div><span class="skill-pct">72%</span></div>
+        <div class="skill-row"><span class="skill-name">Firewalls (UFW / iptables)</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:68%"></div></div><span class="skill-pct">68%</span></div>
+        <div class="skill-row"><span class="skill-name">Wireshark / Packet Analysis</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:60%"></div></div><span class="skill-pct">60%</span></div>
+      </div>
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:#475569;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem;">Security</p>
+        <div class="skill-row"><span class="skill-name">OWASP Top 10</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div><span class="skill-pct">78%</span></div>
+        <div class="skill-row"><span class="skill-name">WAF Configuration</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div><span class="skill-pct">75%</span></div>
+        <div class="skill-row"><span class="skill-name">SSH Hardening</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80%</span></div>
+        <div class="skill-row"><span class="skill-name">HTTP Security Headers</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85%</span></div>
+        <div class="skill-row"><span class="skill-name">DNSSEC + CAA</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div><span class="skill-pct">70%</span></div>
+      </div>
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:#475569;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.25rem;">Web Development</p>
+        <div class="skill-row"><span class="skill-name">HTML / CSS / JS</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div><span class="skill-pct">92%</span></div>
+        <div class="skill-row"><span class="skill-name">Responsive Design</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88%</span></div>
+        <div class="skill-row"><span class="skill-name">API Integration</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80%</span></div>
+        <div class="skill-row"><span class="skill-name">Performance Optimisation</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div><span class="skill-pct">75%</span></div>
+        <div class="skill-row"><span class="skill-name">SEO / Core Web Vitals</span><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:72%"></div></div><span class="skill-pct">72%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<footer>
+  <div>
+    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#e2eaf8;margin-bottom:0.3rem;">Pratham</div>
+    <div>Built with love · Gujarat, India · 2024</div>
+  </div>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="https://github.com/gititpratham/maximair" target="_blank">GitHub</a>
+    <a href="https://suvidhaair.in" target="_blank">Live Project</a>
+    <a href="mailto:contact@suvidhaair.in">Email</a>
+  </div>
+</footer>
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        const w = bar.style.width; bar.style.width = '0%';
+        requestAnimationFrame(() => { bar.style.width = w; });
+      });
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('#skills .grid-2 > div').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
